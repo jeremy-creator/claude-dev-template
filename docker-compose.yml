@@ -1,0 +1,15 @@
+services:
+  dev:
+    build:
+      context: .devcontainer
+      dockerfile: Dockerfile
+    volumes:
+      - .:/workspace:cached
+      - ${HOME}/.claude:/home/vscode/.claude:cached
+    environment:
+      - ANTHROPIC_API_KEY
+    working_dir: /workspace
+    user: vscode
+    stdin_open: true
+    tty: true
+    command: /bin/bash
